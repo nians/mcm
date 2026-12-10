@@ -1,0 +1,11 @@
+# MCM -m per-file decode, best of 3 wall-clock seconds (idle machine), all outputs verified with cmp
+apache_builds  0.170810212
+canada         0.614984462
+citm_catalog   0.247091784
+github_events  0.185191012
+gsoc-2018      0.967853607
+instruments    0.105053249
+marine_ik      0.605268108
+mesh           0.296095946
+twitter        0.285669332
+update-center  0.357319060

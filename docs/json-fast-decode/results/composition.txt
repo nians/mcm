@@ -1,0 +1,12 @@
+# bench/stats.py: byte composition
+apache_builds.json      127275 key= 12.6% lit=  0.0% num=  0.0% punct=  5.6% str= 56.2% ws= 25.6% covered=100.0%
+canada.json            2251051 key=  0.0% num= 90.1% punct=  9.9% str=  0.0% ws=  0.0% covered=100.0%
+citm_catalog.json      1727204 key= 14.9% lit=  0.3% num=  7.3% punct=  5.4% str=  1.0% ws= 71.0% covered=100.0%
+github_events.json       65132 key= 15.6% lit=  0.6% num=  1.1% punct=  3.9% str= 60.7% ws= 18.1% covered=100.0%
+gsoc-2018.json         3327831 key=  5.1% punct=  1.3% str= 86.0% ws=  7.6% covered=100.0%
+instruments.json        220346 key= 37.0% lit=  1.1% num=  3.5% punct=  6.7% str=  0.9% ws= 50.8% covered=100.0%
+marine_ik.json         2983466 key=  6.8% lit=  0.0% num= 42.6% punct= 12.1% str=  0.0% ws= 38.5% covered=100.0%
+mesh.json               723597 key=  0.0% num= 78.8% punct= 11.1% ws= 10.1% covered=100.0%
+twitter.json            631515 key= 30.7% lit=  3.4% num=  1.6% punct=  4.8% str= 33.5% ws= 26.1% covered=100.0%
+update-center.json      533178 key= 27.2% lit=  0.3% punct=  6.7% str= 65.7% ws=  0.0% covered=100.0%
+all.json              12590595 key=  8.6% lit=  0.2% num= 31.9% punct=  7.1% str= 28.2% ws= 24.0% covered=100.0%

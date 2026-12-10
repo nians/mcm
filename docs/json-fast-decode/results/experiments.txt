@@ -1,0 +1,48 @@
+# Raw outputs of the side experiments quoted in README sections 3-5.
+# Scripts are in ../experiments and ../proto.
+
+## fmt17_test (proto/fmt17_test.cpp, g++ -O2) on canada + marine_ik + mesh numbers and random doubles
+checked 4428316 doubles (429314 from files): 0 mismatches
+fmt17::Write           34.3 ns/number
+to_chars(general,17)   77.2 ns/number
+
+## g17dec.py canada.json  (ulp residual vs decimal residual, order-0 entropy)
+total numbers 111126 examples ['-65.613616999999977', '43.420273000000009', '-65.619720000000029', '43.418052999999986']
+e=5: g17=108878 skipped=0 H0(ulp residual r)=111034B H0(decimal residual d)=141100B max|r|=703687442 max|d|=5000000008
+e=6: g17=108878 skipped=0 H0(ulp residual r)=60558B H0(decimal residual d)=97327B max|r|=20 max|d|=149
+e=7: g17=108878 skipped=0 H0(ulp residual r)=60558B H0(decimal residual d)=97327B max|r|=20 max|d|=149
+
+## numest.py (NUMS: LZMA on fixed-width BE vs dedicated-coder entropy estimates, bytes)
+canada.json encode=12s NUMS: lzma_fixedBE=251957 static_o0_per_bytepos=289212 adaptive_o0=283801 adaptive_o1(pos,prevbyte)=238018
+marine_ik.json encode=107s NUMS: lzma_fixedBE=277666 static_o0_per_bytepos=327406 adaptive_o0=300530 adaptive_o1(pos,prevbyte)=303488
+mesh.json encode=5s NUMS: lzma_fixedBE=116742 static_o0_per_bytepos=147362 adaptive_o0=145476 adaptive_o1(pos,prevbyte)=142455
+
+## numsalt.py (stored NUMS section vs zstd; decode speeds via python-zstandard)
+canada.jtx: NUMS raw=553573 stored(lzma)=250074 zstd19=287605 (579MB/s) zstd22=287585 (597MB/s)
+marine_ik.jtx: NUMS raw=575602 stored(lzma)=228997 zstd19=236027 (868MB/s) zstd22=236013 (831MB/s)
+mesh.jtx: NUMS raw=231460 stored(brotli)=108279 zstd19=110617 (4623-5722MB/s) zstd22=110617
+
+## splitnums.py (NUMS split at every sequence, LZMA each; greedy 4-core schedule of measured decode times)
+canada.json: whole=250074 dec=12.8ms | split into 98 seqs: size=251368 (+0.52%) sum_dec=13.1ms critical_path_4cores=4.6ms largest=4.6ms
+mesh.json: whole=109095 dec=4.8ms | split into 40 seqs: size=109663 (+0.52%) sum_dec=4.3ms critical_path_4cores=1.9ms largest=1.9ms
+
+## marsplit.py marine_ik.jtx (NUMS cut into equal pieces)
+NUMS raw 575602 current 228997
+single lzma 228997 dec 10.4ms
+split 2 equal: size 229755 (+0.33%) max piece dec 7.7ms sum 11.3ms
+split 4 equal: size 231352 (+1.03%) max piece dec 4.6ms sum 10.9ms
+split 8 equal: size 233496 (+1.96%) max piece dec 2.6ms sum 11.9ms
+
+## per-section decode time of all.jtx (python liblzma/brotli, single thread, before NUMS splitting)
+EV       codec=L raw=  879040 comp=   5777 t=  1.01ms   868.1MB/s
+KEYID    codec=L raw=   13541 comp=   1459 t=  0.07ms   194.4MB/s
+KEYDICT  codec=B raw=    3814 comp=   1339 t=  0.02ms   199.8MB/s
+WSF      codec=B raw= 1505366 comp=    451 t=  1.14ms  1316.9MB/s
+WSL      codec=B raw=    2495 comp=    367 t=  0.01ms   425.8MB/s
+COLHDR   codec=L raw=   38841 comp=   2926 t=  0.16ms   239.4MB/s
+NK       codec=L raw=  450901 comp=   8268 t=  0.79ms   571.9MB/s
+NS       codec=L raw=   36324 comp=   1933 t=  0.11ms   345.8MB/s
+NRAW     codec=B raw=   23118 comp=    634 t=  0.02ms  1345.2MB/s
+STR      codec=B raw= 3663210 comp= 466430 t=  6.49ms   564.2MB/s
+NUMS     codec=L raw= 1618449 comp= 612186 t= 30.20ms    53.6MB/s
+total 40.0ms

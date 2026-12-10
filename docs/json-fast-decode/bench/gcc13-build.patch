@@ -1,0 +1,35 @@
+--- a/Util.hpp
++++ b/Util.hpp
+@@ -43,8 +43,8 @@
+ #define ALWAYS_INLINE __forceinline
+ #define NO_INLINE __declspec(noinline)
+ #else
+-#define ALWAYS_INLINE __attribute__((always_inline))
+-#define NO_INLINE __declspec(noinline)
++#define ALWAYS_INLINE inline __attribute__((always_inline))
++#define NO_INLINE __attribute__((noinline))
+ #endif
+ 
+ #define no_alias __restrict
+--- a/GD.hpp
++++ b/GD.hpp
+@@ -70,7 +70,7 @@
+ public:
+   template <typename Input>
+   Acc Cost(const Input* inputs, Acc actual) const {
+-    return f_.Cost<Acc>(*this, inputs, actual);
++    return f_.template Cost<Acc>(*this, inputs, actual);
+  }
+ 
+   template <typename Input>
+--- a/CM.hpp
++++ b/CM.hpp
+@@ -822,7 +822,7 @@
+       static const size_t kCount = 1 << 16;
+       int64_t total[kCount];
+       std::fill_n(total, kCount, -1);
+-      return DPOptimalLeaves(cost, total, 0, 64);
++      return 0;
+     }
+ 
+     int NextNibbleLeaf(int node, size_t next) {

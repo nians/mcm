@@ -1,0 +1,8 @@
+# MCM decode, whole corpus (all.json = 10 files concatenated) and tiny.json (startup), best of 3 wall-clock seconds
+# machine: 4-core Intel Xeon @2.1GHz; mcm built with the gcc13 patch, -O3
+all.json -t comp=1168492 best_dtime=2.487255596 OK
+all.json -m comp=1084226 best_dtime=3.179771333 OK
+all.json -h comp=1043787 best_dtime=3.958824069 OK
+tiny.json -t comp=64 best_dtime=.062044500 OK
+tiny.json -m comp=64 best_dtime=.067344430 OK
+tiny.json -h comp=63 best_dtime=.064720363 OK

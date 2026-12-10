@@ -1,0 +1,23 @@
+# MCM -m per file: sizes and timings from bench/bench_mcm.sh (single run each, includes ~0.07s startup)
+apache_builds.json   -m orig=127275 comp=7228 ctime=0.349 dtime=0.190 dMB/s=0.67 OK
+canada.json          -m orig=2251051 comp=317107 ctime=0.772 dtime=0.625 dMB/s=3.60 OK
+citm_catalog.json    -m orig=1727204 comp=7584 ctime=0.410 dtime=0.262 dMB/s=6.59 OK
+github_events.json   -m orig=65132 comp=7287 ctime=0.306 dtime=0.177 dMB/s=0.37 OK
+gsoc-2018.json       -m orig=3327831 comp=270740 ctime=1.075 dtime=1.013 dMB/s=3.29 OK
+instruments.json     -m orig=220346 comp=2180 ctime=0.239 dtime=0.106 dMB/s=2.07 OK
+marine_ik.json       -m orig=2983466 comp=248784 ctime=0.758 dtime=0.684 dMB/s=4.36 OK
+mesh.json            -m orig=723597 comp=129006 ctime=0.435 dtime=0.338 dMB/s=2.14 OK
+twitter.json         -m orig=631515 comp=28916 ctime=0.454 dtime=0.351 dMB/s=1.80 OK
+update-center.json   -m orig=533178 comp=65218 ctime=0.513 dtime=0.401 dMB/s=1.33 OK
+
+# MCM -h per file
+apache_builds.json   -h orig=127275 comp=6606 ctime=0.334 dtime=0.202 dMB/s=0.63 OK
+canada.json          -h orig=2251051 comp=291775 ctime=1.180 dtime=1.138 dMB/s=1.98 OK
+citm_catalog.json    -h orig=1727204 comp=7230 ctime=0.400 dtime=0.295 dMB/s=5.85 OK
+github_events.json   -h orig=65132 comp=6734 ctime=0.345 dtime=0.203 dMB/s=0.32 OK
+gsoc-2018.json       -h orig=3327831 comp=264315 ctime=1.359 dtime=1.194 dMB/s=2.79 OK
+instruments.json     -h orig=220346 comp=2008 ctime=0.259 dtime=0.145 dMB/s=1.52 OK
+marine_ik.json       -h orig=2983466 comp=245479 ctime=1.093 dtime=0.916 dMB/s=3.26 OK
+mesh.json            -h orig=723597 comp=127677 ctime=0.590 dtime=0.510 dMB/s=1.42 OK
+twitter.json         -h orig=631515 comp=27405 ctime=0.458 dtime=0.363 dMB/s=1.74 OK
+update-center.json   -h orig=533178 comp=61747 ctime=0.561 dtime=0.450 dMB/s=1.18 OK
