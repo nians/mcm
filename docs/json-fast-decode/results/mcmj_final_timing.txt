@@ -1,0 +1,25 @@
+# MCM-J final decode timings (proto/jdec.cpp with fmt17 + split NUMS), idle machine
+# wall = process wall-clock incl. fork/exec, reading .jtx, cold decode, writing output (best of 3; ~4.6 ms of it is the measuring shell's fork/exec)
+# unpack/rebuild/total = in-process steady state, best of 10; CMP_OK/OK = byte-exact vs original
+apache_builds size=8995 threads=1 wall=.005237657 CMP_OK unpack=0.0002s rebuild=0.0002s total=0.0004s speed=310.5MB/s OK
+apache_builds size=8995 threads=4 wall=.005614037 CMP_OK unpack=0.0002s rebuild=0.0002s total=0.0004s speed=334.6MB/s OK
+canada size=251008 threads=1 wall=.041912368 CMP_OK unpack=0.0151s rebuild=0.0082s total=0.0236s speed=95.4MB/s OK
+canada size=251008 threads=4 wall=.027291201 CMP_OK unpack=0.0091s rebuild=0.0089s total=0.0187s speed=120.1MB/s OK
+citm_catalog size=8974 threads=1 wall=.010711379 CMP_OK unpack=0.0011s rebuild=0.0024s total=0.0035s speed=488.9MB/s OK
+citm_catalog size=8974 threads=4 wall=.012291519 CMP_OK unpack=0.0005s rebuild=0.0016s total=0.0021s speed=816.7MB/s OK
+github_events size=7674 threads=1 wall=.005795749 CMP_OK unpack=0.0002s rebuild=0.0001s total=0.0003s speed=230.2MB/s OK
+github_events size=7674 threads=4 wall=.006240233 CMP_OK unpack=0.0002s rebuild=0.0001s total=0.0004s speed=168.8MB/s OK
+gsoc-2018 size=340943 threads=1 wall=.024275707 CMP_OK unpack=0.0052s rebuild=0.0013s total=0.0065s speed=511.3MB/s OK
+gsoc-2018 size=340943 threads=4 wall=.020718962 CMP_OK unpack=0.0046s rebuild=0.0013s total=0.0064s speed=523.3MB/s OK
+instruments size=2617 threads=1 wall=.006611168 CMP_OK unpack=0.0003s rebuild=0.0006s total=0.0009s speed=242.1MB/s OK
+instruments size=2617 threads=4 wall=.006324918 CMP_OK unpack=0.0002s rebuild=0.0003s total=0.0006s speed=384.2MB/s OK
+marine_ik size=237442 threads=1 wall=.040574041 CMP_OK unpack=0.0135s rebuild=0.0082s total=0.0217s speed=137.4MB/s OK
+marine_ik size=237442 threads=4 wall=.033161927 CMP_OK unpack=0.0070s rebuild=0.0082s total=0.0172s speed=173.5MB/s OK
+mesh size=111216 threads=1 wall=.013839490 CMP_OK unpack=0.0026s rebuild=0.0022s total=0.0049s speed=149.0MB/s OK
+mesh size=111216 threads=4 wall=.011617390 CMP_OK unpack=0.0020s rebuild=0.0022s total=0.0042s speed=174.1MB/s OK
+twitter size=31307 threads=1 wall=.008997542 CMP_OK unpack=0.0012s rebuild=0.0012s total=0.0024s speed=258.0MB/s OK
+twitter size=31307 threads=4 wall=.009798674 CMP_OK unpack=0.0006s rebuild=0.0008s total=0.0015s speed=418.5MB/s OK
+update-center size=83209 threads=1 wall=.011464817 CMP_OK unpack=0.0018s rebuild=0.0008s total=0.0026s speed=204.6MB/s OK
+update-center size=83209 threads=4 wall=.009028661 CMP_OK unpack=0.0015s rebuild=0.0008s total=0.0024s speed=224.1MB/s OK
+all size=1095438 threads=1 wall=.126334445 CMP_OK unpack=0.0392s rebuild=0.0247s total=0.0662s speed=190.2MB/s OK
+all size=1095438 threads=4 wall=.087952188 CMP_OK unpack=0.0133s rebuild=0.0243s total=0.0390s speed=323.0MB/s OK

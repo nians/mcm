@@ -1,0 +1,8 @@
+# bench/ref.py on all.json (10 files concatenated, 12,590,595 bytes); python bindings, decode best of 3
+zstd-3                       comp=  1917957 ratio=  6.56 ctime=   0.05s dtime= 0.013s dMB/s=   972.2
+zstd-19                      comp=  1424498 ratio=  8.84 ctime=   4.96s dtime= 0.010s dMB/s=  1291.7
+zstd-22-ultra-long           comp=  1423608 ratio=  8.84 ctime=   6.70s dtime= 0.009s dMB/s=  1326.1
+brotli-11-w24                comp=  1392713 ratio=  9.04 ctime=  20.73s dtime= 0.025s dMB/s=   500.0
+xz-9e                        comp=  1338020 ratio=  9.41 ctime=   6.24s dtime= 0.095s dMB/s=   133.0
+xz-9e-lc0pb0                 comp=  1336962 ratio=  9.42 ctime=   5.77s dtime= 0.081s dMB/s=   155.0
+bzip2-9                      comp=  1711614 ratio=  7.36 ctime=   1.30s dtime= 0.304s dMB/s=    41.5
